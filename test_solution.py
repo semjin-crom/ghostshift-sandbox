@@ -1,0 +1,10 @@
+from solution import find_missing
+
+def test_find_missing():
+    requirements_text = '(required) Your name\n(required) Email address\n(required) What is your agent called?\n(required) What does your agent do? A sentence or two is perfect.\n(required) Which Sprites connector (or connectors) did you use?\n(required) Link to your code (public github repo)\n(required) Link to your demo (tell your agent to make the url public)\n(required) Link to your post on X, Bluesky, LinkedIn, or Reddit (the one where you tagged @flydotio)'
+    draft_text = 'Your name => Semjin\nEmail address => filled\nWhat is your agent called? => GhostShift\nWhat does your agent do? A sentence or two is perfect. => filled\nWhich Sprites connector (or connectors) did you use? => Custom API (OpenRouter) and GitHub\nLink to your code (public github repo) => https://github.com/semjin-crom/ghostshift\nLink to your demo (tell your agent to make the url public) => https://ghostshift-b72vx.sprites.app\nLink to your post on X, Bluesky, LinkedIn, or Reddit (the one where you tagged @flydotio) => MISSING'
+    assert find_missing(requirements_text, draft_text) == ['Link to your post on X, Bluesky, LinkedIn, or Reddit (the one where you tagged @flydotio)']
+    draft_text_complete = 'Your name => Semjin\nEmail address => filled\nWhat is your agent called? => GhostShift\nWhat does your agent do? A sentence or two is perfect. => filled\nWhich Sprites connector (or connectors) did you use? => Custom API (OpenRouter) and GitHub\nLink to your code (public github repo) => https://github.com/semjin-crom/ghostshift\nLink to your demo (tell your agent to make the url public) => https://ghostshift-b72vx.sprites.app\nLink to your post on X, Bluesky, LinkedIn, or Reddit (the one where you tagged @flydotio) => https://example.com/post'
+    assert find_missing(requirements_text, draft_text_complete) == []
+    print('PASS')
+test_find_missing()
